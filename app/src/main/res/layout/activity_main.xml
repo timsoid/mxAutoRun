@@ -35,6 +35,7 @@
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
                 android:textStyle="bold"
+                android:layout_marginTop="20dp"
                 android:layout_marginBottom="30dp"/>
 
             <com.google.android.material.switchmaterial.SwitchMaterial
@@ -146,13 +147,14 @@
             android:layout_height="60dp"
             android:text="Выдать разрешение"
             android:textColor="#000000"
+            android:textStyle="bold"
             app:backgroundTint="#03DAC5"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="Если ползунок неактивен (ошибка «Доступ запрещен»):\n\n1. Зайдите в Настройки устройства -> Приложения -> mxAutorun\n2. Нажмите на три точки (⋮) в правом верхнем углу\n3. Выберите «Разрешить ограниченные настройки»\n \n Если кнопка «Выдать разрешение» не работает, выдайте разрешение через команду ADB.\n adb shell appops set ru.timsoid.mxautorun SYSTEM_ALERT_WINDOW allow "
+            android:text="Если ползунок неактивен (ошибка «Доступ запрещен»):\n\n1. Зайдите в Настройки устройства -> Приложения -> mxAutoRun\n2. Нажмите на три точки (⋮) в правом верхнем углу\n3. Выберите «Разрешить ограниченные настройки»\n \n Если кнопка «Выдать разрешение» не работает, выдайте разрешение через команду ADB.\n adb shell appops set ru.timsoid.mxautorun SYSTEM_ALERT_WINDOW allow "
             android:textColor="#BBBBBB"
             android:textSize="14sp"
             android:layout_marginTop="20dp"
