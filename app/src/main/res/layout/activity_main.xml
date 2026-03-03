@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:weightSum="3"
+    android:background="#000000">
+
+    <FrameLayout
+        android:id="@+id/appContainer" android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+    <ScrollView
+        android:id="@+id/mainContentWrapper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#121212"
+        android:fillViewport="true"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/mainLinearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Настройка mxAutoRun"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="30dp"/>
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switchOverlayAutoStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Автозапуск при загрузке системы"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:layout_marginBottom="24dp" />
+
+            <TextView
+                android:id="@+id/txtDelayLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Пауза между запусками: 5 сек"
+                android:textColor="#AAAAAA"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp"/>
+
+            <SeekBar
+                android:id="@+id/seekLaunchDelay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="30"
+                android:progress="5"
+                android:progressTint="#03DAC5"
+                android:thumbTint="#03DAC5"
+                android:layout_marginBottom="30dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Очередь запуска:"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:layout_marginBottom="16dp"/>
+
+            <LinearLayout
+                android:id="@+id/appsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp"/>
+
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/btnAddApp"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="+ Добавить приложение"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                app:backgroundTint="#03DAC5"
+                android:layout_marginBottom="16dp"/>
+
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/btnTestRun"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="▶ Запустить проверку"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                app:backgroundTint="#6200EE"
+                android:layout_marginBottom="16dp"/>
+
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/btnSupport"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="❤️ Угостить автора кофе 🥺"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                app:backgroundTint="#CF6679"
+                android:layout_marginBottom="20dp"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/permissionBlock"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#121212"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="40dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@android:drawable/ic_dialog_alert"
+            app:tint="#CF6679"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Для правильной работы приложения, запуска и сворачивания приложений необходимо выдать приложению разрешение Поверх других окон"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp"/>
+
+        <Button
+            android:id="@+id/btnGrantPermission"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Выдать разрешение"
+            android:textColor="#000000"
+            app:backgroundTint="#03DAC5"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Если ползунок неактивен (ошибка «Доступ запрещен»):\n\n1. Зайдите в Настройки устройства -> Приложения -> mxAutorun\n2. Нажмите на три точки (⋮) в правом верхнем углу\n3. Выберите «Разрешить ограниченные настройки»\n \n Если кнопка «Выдать разрешение» не работает, выдайте разрешение через команду ADB.\n adb shell appops set ru.timsoid.mxautorun SYSTEM_ALERT_WINDOW allow "
+            android:textColor="#BBBBBB"
+            android:textSize="14sp"
+            android:layout_marginTop="20dp"
+            android:lineSpacingExtra="4dp"/>
+
+    </LinearLayout>
+    </FrameLayout>
+
+    <View
+        android:id="@+id/emptyRightSpace" android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:background="#000000" />
+
+</LinearLayout>
