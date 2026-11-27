@@ -1,15 +1,28 @@
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+.DS_Store
+
+# Секреты — никогда не коммитим
+keystore.properties
+**/keystore.properties
+*.jks
+*.keystore
+
+# Сборки и релизные артефакты
+*.apk
+*.aab
+/app/release/
+/keystore.properties
+
+# IDE
+/.idea/
+*.iml
+
+# Служебное
+app/release/

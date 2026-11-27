@@ -19,6 +19,7 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import org.json.JSONArray
 import java.util.Calendar
+import android.view.KeyEvent
 
 class AutorunService : Service() {
 
@@ -88,9 +89,81 @@ class AutorunService : Service() {
                         continue
                     }
 
+                    // --- НАЧАЛО ИЗМЕНЕНИЙ: ОБРАБОТКА СПЕЦ. КОМАНД ---
                     if (action == "SPECIAL_ACTION_WAIT_INTERNET") {
                         waitForNetwork(timeout, stepInfo)
-                    } else {
+                    }
+                    else if (action == "SPECIAL_ACTION_RESUME_MUSIC") {
+                        Handler(Looper.getMainLooper()).post {
+                            Toast.makeText(applicationContext, "🎵 $stepInfo: Пробуждение Я.Музыки...", Toast.LENGTH_SHORT).show()
+                        }
+
+                        try {
+                            // 1. БУДИМ ПРИЛОЖЕНИЕ (выводим из сна после перезагрузки)
+                            val launchIntent = packageManager.getLaunchIntentForPackage("ru.yandex.music")
+                            if (launchIntent != null) {
+                                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                startActivity(launchIntent)
+                            }
+
+                            // 2. ДАЕМ ВРЕМЯ НА ЗАГРУЗКУ (4 секунды, чтобы плеер успел вспомнить трек)
+                            Thread.sleep(4000)
+
+                            // 3. ИМИТИРУЕМ НАЖАТИЕ КНОПКИ PLAY
+                            val downIntent = Intent(Intent.ACTION_MEDIA_BUTTON).apply {
+                                setPackage("ru.yandex.music")
+                                putExtra(Intent.EXTRA_KEY_EVENT, KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY))
+                                addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
+                            }
+                            sendOrderedBroadcast(downIntent, null)
+
+                            val upIntent = Intent(Intent.ACTION_MEDIA_BUTTON).apply {
+                                setPackage("ru.yandex.music")
+                                putExtra(Intent.EXTRA_KEY_EVENT, KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY))
+                                addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES)
+                            }
+                            sendOrderedBroadcast(upIntent, null)
+
+                            Log.d("AutorunService", "Музыка запущена после пробуждения")
+
+                            // 4. СВОРАЧИВАЕМ ПРИЛОЖЕНИЕ (если в настройках стоит галочка "Свернуть")
+                            if (minimize) {
+                                Thread.sleep(1500) // Ждем еще чуть-чуть, чтобы музыка точно заиграла
+                                performGoHome()
+                            }
+                        } catch (e: Exception) {
+                            Log.e("AutorunService", "Ошибка запуска музыки: ${e.message}")
+                        }
+                    }
+                    // --- КОНЕЦ ИЗМЕНЕНИЙ ---
+                    else if (action == "SPECIAL_ACTION_GENERIC_PLAY") {
+                        Handler(Looper.getMainLooper()).post {
+                            Toast.makeText(applicationContext, "▶️ $stepInfo: Универсальный Play...", Toast.LENGTH_SHORT).show()
+                        }
+
+                        try {
+                            // Получаем доступ к системному управлению звуком
+                            val audioManager = getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+
+                            // Создаем события нажатия и отпускания кнопки MEDIA_PLAY
+                            val eventDown = KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY)
+                            val eventUp = KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MEDIA_PLAY)
+
+                            // Отправляем события в систему (полетит в активный плеер)
+                            audioManager.dispatchMediaKeyEvent(eventDown)
+                            audioManager.dispatchMediaKeyEvent(eventUp)
+
+                            Log.d("AutorunService", "Отправлена универсальная команда Play")
+
+                            if (minimize) {
+                                Thread.sleep(1500)
+                                performGoHome()
+                            }
+                        } catch (e: Exception) {
+                            Log.e("AutorunService", "Ошибка универсального Play: ${e.message}")
+                        }
+                    }
+                    else {
                         Handler(Looper.getMainLooper()).post {
                             Toast.makeText(applicationContext, "🚀 $stepInfo: Запуск...", Toast.LENGTH_SHORT).show()
                         }
@@ -118,8 +191,6 @@ class AutorunService : Service() {
             }
         }
     }
-
-    // --- НОВЫЕ ФУНКЦИИ ПРОВЕРКИ ---
 
     private fun isCurrentDayMatching(daysJson: JSONArray?): Boolean {
         if (daysJson == null || daysJson.length() != 7) return true // Если данных нет, разрешаем запуск
