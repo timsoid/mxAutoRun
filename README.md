@@ -87,7 +87,6 @@ adb shell appops set ru.timsoid.mxautorun SYSTEM_ALERT_WINDOW allow
 **Выдача остальных разрешений (если нужно):**
 ```bash
 adb shell pm grant ru.timsoid.mxautorun android.permission.RECEIVE_BOOT_COMPLETED
-adb shell pm grant ru.timsoid.mxautorun android.permission.POST_NOTIFICATIONS
 ```
 
 После этого вернитесь в приложение — экран настроек должен разблокироваться.
